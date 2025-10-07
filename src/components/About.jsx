@@ -9,7 +9,7 @@ const fadeInUp = {
 
 export default function About() {
   return (
-    <section id="about" className="py-20 bg-muted/30 font-poppins">
+    <section id="about" className="py-20 lg:py-40 bg-muted/30 font-poppins">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           
@@ -65,7 +65,7 @@ export default function About() {
               className="flex items-center justify-center"
             >
               <img
-                src="/images/about.jpg"  // <-- path from public/images folder
+                src="/images/about.webp"  // <-- path from public/images folder
                 alt="LUXE STONE company building with elegant stone facade and modern architecture"
                 className="rounded-lg shadow-lg hover:scale-105 transition-transform duration-500"
               />
