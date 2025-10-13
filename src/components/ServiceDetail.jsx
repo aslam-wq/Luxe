@@ -1,3 +1,4 @@
+import React, { useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ChevronLeft, Clock, Shield, Award, Truck } from "lucide-react";
 
@@ -8,7 +9,11 @@ const SERVICE_DATA = {
     description:
       "At the heart of our operations is our stone division, specializing in the sourcing, processing, and supply of premium marble and granite. From raw blocks to finished slabs, we provide natural stone solutions for architectural, interior, and large-scale construction projects.",
     image: "/images/services1.jpg",
-    gallery: ["/images/marble/Marble1.jpg", "/images/marble/Marble2.jpg", "/images/marble/Marble3.jpg"],
+    gallery: [
+      "/images/marble/Marble1.jpg",
+      "/images/marble/Marble2.jpg",
+      "/images/marble/Marble3.jpg",
+    ],
     offerings: [
       "Imported and locally processed marble & granite",
       "Custom finishes & cut-to-size products",
@@ -30,7 +35,11 @@ const SERVICE_DATA = {
     description:
       "We deliver end-to-end contracting solutions with a focus on quality, safety, and timely execution. Combining international standards with regional insight, we are not just building structures — we are building lasting partnerships.",
     image: "/images/services2.jpg",
-    gallery: ["/images/genaral/construction1.jpg", "/images/genaral/construction2.jpg", "/images/genaral/construction3.jpg"],
+    gallery: [
+      "/images/genaral/construction1.jpg",
+      "/images/genaral/construction2.jpg",
+      "/images/genaral/construction3.jpg",
+    ],
     coreServices: [
       "Construction of large-scale projects (residential, commercial, industrial)",
       "Operations & Maintenance for facilities",
@@ -55,7 +64,11 @@ const SERVICE_DATA = {
     description:
       "Leveraging advanced technologies, we manufacture and trade industrial chemicals that meet international standards of quality and safety. With advanced manufacturing facilities and strict quality controls, we serve a wide range of industries across the Kingdom of Saudi Arabia, the GCC, and global markets.",
     image: "/images/services3.jpg",
-    gallery: ["/images/chemicals/chemical1.webp", "/images/chemicals/chemical2.png", "/images/chemicals/chemical3.webp"],
+    gallery: [
+      "/images/chemicals/chemical1.webp",
+      "/images/chemicals/chemical2.png",
+      "/images/chemicals/chemical3.webp",
+    ],
     industries: [
       "Construction & Infrastructure",
       "Manufacturing & Engineering",
@@ -79,7 +92,11 @@ const SERVICE_DATA = {
     description:
       "Our trading division enables the smooth flow of goods and services across multiple sectors. Backed by a robust logistics network and deep market expertise, we facilitate efficient movement and sourcing across the Kingdom and beyond.",
     image: "/images/services4.jpg",
-    gallery: ["/images/trading/trading1.jpg", "/images/trading/trading2.jpg", "/images/trading/trading3.jpg"],
+    gallery: [
+      "/images/trading/trading1.jpg",
+      "/images/trading/trading2.jpg",
+      "/images/trading/trading3.jpg",
+    ],
     products: [
       "Building materials",
       "Industrial supplies",
@@ -99,7 +116,7 @@ const ServiceNotFound = () => (
       The service you're looking for doesn't exist.
     </p>
     <Link
-      to="/services"
+      to="/"
       className="inline-flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition"
     >
       <ChevronLeft className="w-4 h-4" />
@@ -129,13 +146,16 @@ export default function ServiceDetail() {
   const { id } = useParams();
   const service = SERVICE_DATA[id];
 
+  // ✅ Scroll to top when page loads
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [id]);
+
   if (!service) return <ServiceNotFound />;
 
   const {
     title,
-    category,
     description,
-    image,
     gallery,
     offerings,
     promises,
@@ -185,9 +205,12 @@ export default function ServiceDetail() {
         <article>
           <header className="mb-8">
             <div className="flex items-center gap-3 mb-4">
-              <ServiceIcon className="w-8 h-8 text-black" />
-              <h1 className="text-4xl font-bold text-gray-900">{title}</h1>
-            </div>
+  <ServiceIcon className="w-8 h-8 sm:w-6 sm:h-6 text-black" />
+  <h1 className="text-xl sm:text-3xl xs:text-2xl font-bold text-gray-900">
+    {title}
+  </h1>
+</div>
+
             <p className="text-gray-700 text-lg leading-relaxed">
               {description}
             </p>

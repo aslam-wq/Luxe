@@ -146,23 +146,7 @@ We stand at the crossroads of sophistication and strength — delivering premium
             {/* Button */}
             
 
-            {/* Contact Info */}
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <div className="bg-yellow-500 rounded-full p-3 flex items-center justify-center text-white">
-                  <PhoneCall size={20} />
-                </div>
-              </div>
-              <div>
-                <p className="text-gray-500 text-sm">
-                  Contact Us
-                  Head Office – Saudi Arabia
-                </p>
-                <p className="font-bold text-gray-700 text-lg">
-                  +966 537136925 <br/>+96654 5353076
-                </p>
-              </div>
-            </div>
+            
           </motion.div>
         </div>
       </div>

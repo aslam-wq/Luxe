@@ -40,7 +40,7 @@ const Hero = () => {
   onMouseEnter={() => setIsPaused(true)}
   onMouseLeave={() => setIsPaused(false)}
   className="
-    relative w-full h-[80vh] md:h-[135vh] flex flex-col items-center justify-center
+    relative w-full h-[92vh] md:h-[135vh] flex flex-col items-center justify-center
     overflow-hidden font-poppins text-white
     rounded-none md:rounded-3xl
   "

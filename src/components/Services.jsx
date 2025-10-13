@@ -53,7 +53,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="py-20 bg-gray-50 font-poppins overflow-hidden">
+    <section id="services" className=" bg-gray-50 font-poppins overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
@@ -63,7 +63,7 @@ export default function Services() {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <h2 className="mb-4 text-4xl font-poppins lg:text-5xl font-bold text-gray-700 mt-2 leading-tight">
+          <h2 className="mb-4 text-4xl font-poppins lg:text-5xl font-bold text-gray-700 leading-tight">
             Services
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-gray-600 font-light leading-relaxed">
