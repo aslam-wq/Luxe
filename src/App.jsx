@@ -1,7 +1,8 @@
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import "./App.css";
 import About from "./components/About";
 import Hero from "./components/Hero";
-import Navbar from "./components/Navbar";
 import Values from "./components/Values";
 import Portfolio from "./components/Portfolio";
 import Contact from "./components/Contact";
@@ -13,11 +14,47 @@ import WhatWeDo from "./components/Navbar/WhatWeDo";
 import Markets from "./components/Navbar/Markets";
 import Solutions from "./components/Navbar/Solutions";
 import Insights from "./components/Navbar/Insights";
+import LoadingScreen from "./components/LoadingScreen";
+import NetworkError from "./components/NetworkError"; 
+import FAQPage from "./components/FAQPage"; // Import the FAQPage component
 
 function App() {
+  const [loading, setLoading] = useState(true);
+  const [networkError, setNetworkError] = useState(false);
+
+  useEffect(() => {
+    const checkNetwork = async () => {
+      try {
+        // Try pinging your own domain or an API route
+        const response = await fetch(window.location.origin, { mode: "no-cors" });
+        if (!response) throw new Error("Network issue");
+        setNetworkError(false);
+      } catch (err) {
+        setNetworkError(true);
+      } finally {
+        // Simulate loading time
+        setTimeout(() => setLoading(false), 1500);
+      }
+    };
+
+    checkNetwork();
+  }, []);
+
+  const handleRetry = () => {
+    setNetworkError(false);
+    setLoading(true);
+    window.location.reload();
+  };
+
+  if (loading) return <LoadingScreen />;
+  if (networkError) return <NetworkError onRetry={handleRetry} />;
+
   return (
-    <>
-      <Navbar />
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.8 }}
+    >
       <Routes>
         <Route
           path="/"
@@ -28,6 +65,7 @@ function App() {
               <Services />
               <Values />
               <Portfolio />
+              <FAQPage />
               <Contact />
               <Footer />
             </>
@@ -39,7 +77,7 @@ function App() {
         <Route path="/solutions" element={<Solutions />} />
         <Route path="/insights" element={<Insights />} />
       </Routes>
-    </>
+    </motion.div>
   );
 }
 

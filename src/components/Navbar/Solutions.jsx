@@ -62,11 +62,8 @@ export default function Solutions() {
                 {text}
               </p>
             ))}
-          </div>
-        </div>
-      </header>
 
-      {/* Advantages */}
+            {/* Advantages */}
       <section>
         <h2 className="text-2xl font-semibold mb-4">Why Choose LUXE STONE?</h2>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
@@ -89,6 +86,11 @@ export default function Solutions() {
           Back to Home
         </Link>
       </div>
+          </div>
+        </div>
+      </header>
+
+      
     </main>
   );
 }

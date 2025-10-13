@@ -40,7 +40,7 @@ export default function WhatWeDo() {
           {/* Optional Hero Image */}
           <div className="relative rounded-xl overflow-hidden shadow-xl group mb-6">
             <img
-              src="/images/whatwedo-hero.jpg"
+              src="/images/whatwedo-2.jpg"
               alt="What We Do"
               className="w-full h-96 object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -60,11 +60,7 @@ export default function WhatWeDo() {
                 {text}
               </p>
             ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Core Values */}
+            {/* Core Values */}
       <section>
         <h2 className="text-2xl font-semibold mb-4">Our Core Values</h2>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
@@ -87,6 +83,11 @@ export default function WhatWeDo() {
           Back to Home
         </Link>
       </div>
+          </div>
+        </div>
+      </header>
+
+      
     </main>
   );
 }

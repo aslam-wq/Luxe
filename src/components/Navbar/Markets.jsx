@@ -57,14 +57,10 @@ export default function Markets() {
               <p key={idx} className="text-gray-700 text-lg leading-relaxed">
                 {text}
               </p>
+            
             ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Sectors We Serve */}
-      <section>
-        <h2 className="text-2xl font-semibold mb-4">Sectors We Serve</h2>
+            {/* Sectors We Serve */}
+            <h2 className="text-2xl mt-20 font-semibold mb-4">Sectors We Serve</h2>
         <ul className="list-disc list-inside space-y-2 text-gray-700">
           {SERVICES_LIST.map((service, idx) => (
             <li key={idx} className="flex items-start gap-2">
@@ -73,9 +69,7 @@ export default function Markets() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Back Button */}
+        {/* Back Button */}
       <div className="mt-12">
         <Link
           to="/"
@@ -85,6 +79,13 @@ export default function Markets() {
           Back to Home
         </Link>
       </div>
+          </div>
+        </div>
+      </header>
+
+      
+
+      
     </main>
   );
 }

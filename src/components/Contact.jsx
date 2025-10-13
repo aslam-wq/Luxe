@@ -30,8 +30,8 @@ export default function ModernContact() {
 
     emailjs
       .send(
-        "service_yxvymbh", // Your Service ID
-        "template_hkfaws3", // Your Template ID
+        "service_yxvymbh",
+        "template_hkfaws3",
         {
           from_name: formData.name,
           from_email: formData.email,
@@ -40,7 +40,7 @@ export default function ModernContact() {
           message: formData.message,
           to_email: "luxestone@luxstoneco.com",
         },
-        "yZTY4CWzZz7i8VIrq" // Public Key
+        "yZTY4CWzZz7i8VIrq"
       )
       .then(
         (response) => {
@@ -68,10 +68,41 @@ export default function ModernContact() {
   };
 
   const contactInfo = [
-    { icon: <MapPin className="h-7 w-7" />, title: "Head Office - Saudi Arabia", desc: "Jeddah, Kingdom of Saudi Arabia" },
-    { icon: <Phone className="h-7 w-7" />, title: "Phone Numbers", desc: (<div className="space-y-1"><p>+966 537136925</p><p>+966 54 5353076</p></div>) },
-    { icon: <Mail className="h-7 w-7" />, title: "Email", desc: "luxestone@luxstoneco.com" },
-    { icon: <Globe className="h-7 w-7" />, title: "Website", desc: "www.luxstoneco.com" },
+    {
+      icon: <MapPin className="h-7 w-7" />,
+      title: "Head Office - Saudi Arabia",
+      desc: "Jeddah, Kingdom of Saudi Arabia",
+    },
+    {
+      icon: <Phone className="h-7 w-7" />,
+      title: "Phone Numbers",
+      desc: (
+        <div className="space-y-1">
+          <p>+966 537136925</p>
+          <p>+966 54 5353076</p>
+          {/* WhatsApp Button */}
+          <a
+            href="https://wa.me/966537136925?text=Hello%20LUXE%20STONE%20Team,%20I%20would%20like%20to%20inquire%20about%20your%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-3 py-2 mt-2 rounded-xl bg-green-500 text-white text-sm font-medium hover:bg-green-600 transition-colors"
+          >
+            <img src="/images/whatsapp.svg" alt="WhatsApp" className="h-5 w-5 mr-2" />
+            Message on WhatsApp
+          </a>
+        </div>
+      ),
+    },
+    {
+      icon: <Mail className="h-7 w-7" />,
+      title: "Email",
+      desc: "luxestone@luxstoneco.com",
+    },
+    {
+      icon: <Globe className="h-7 w-7" />,
+      title: "Website",
+      desc: "www.luxstoneco.com",
+    },
   ];
 
   return (
@@ -80,7 +111,7 @@ export default function ModernContact() {
         {/* Header */}
         <div className="text-center mb-20">
           <div className="inline-block">
-            <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight">Get in Touch</h2>
+            <h2 className="text-4xl font-poppins lg:text-5xl font-bold text-gray-700 mt-2 leading-tight">Get in Touch</h2>
             <div className="h-1 w-1/2 border-b mx-auto rounded-full"></div>
           </div>
           <p className="mt-8 max-w-3xl mx-auto text-lg text-gray-600 leading-relaxed">

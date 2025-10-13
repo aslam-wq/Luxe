@@ -1,95 +1,185 @@
 "use client";
+import React, { useEffect } from "react";
+import {
+  LazyMotion,
+  m,
+  useMotionValue,
+  useTransform,
+  animate,
+} from "framer-motion";
+import { CheckCircle, Lightbulb, Hammer, Award } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "./ui/Card";
-import { CheckCircle } from "lucide-react";
 
-// Values data with public folder image paths
+// ✅ LazyMotion loader (loads animation features only when needed)
+const loadFeatures = () =>
+  import("framer-motion").then((res) => res.domAnimation);
+
+// ✅ Animated Counter Component (0 → target number)
+function Counter({ from = 0, to = 500, duration = 2 }) {
+  const count = useMotionValue(from);
+  const rounded = useTransform(count, (latest) => Math.floor(latest));
+
+  useEffect(() => {
+    const controls = animate(count, to, { duration });
+    return controls.stop;
+  }, [count, to, duration]);
+
+  return <m.span>{rounded}</m.span>;
+}
+
+// ✅ Data for values
 const values = [
-  { title: "Reliability", description: "Consistent performance in every engagement with our clients", image: "/images/value1.jpg" },
-  { title: "Quality", description: "Commitment to the highest standards in all our products and services", image: "/images/value2.jpeg" },
-  { title: "Client Focus", description: "Building long-term partnerships through tailored solutions", image: "/images/value3.jpeg" },
-  { title: "Vision 2030", description: "Contributing to Saudi Arabia's economic diversification goals", image: "/images/value4.jpeg" }
+  {
+    id: 1,
+    icon: <Lightbulb className="h-8 w-8 text-yellow-400 mb-3" />,
+    title: "Innovation Solutions",
+    description:
+      "We leverage cutting-edge technologies and global expertise to provide innovative stone solutions, industrial chemicals, and general trading services. From custom finishes to advanced manufacturing processes",
+    image: "/images/value1.jpg",
+  },
+  {
+    id: 2,
+    icon: <Hammer className="h-8 w-8 text-yellow-400 mb-3" />,
+    title: "Quality Craftsmanship",
+    description:
+      "Our products and services undergo strict quality control, ensuring superior stone finishing, durable industrial chemicals,",
+    image: "/images/value2.jpg",
+  },
+  {
+    id: 3,
+    icon: <Award className="h-8 w-8 text-yellow-400 mb-3" />,
+    title: "Expertise And Experience",
+    description:
+      "Backed by the global network of Tourmaline Mining & Export Pvt. Ltd, we have experience serving prestigious projects such as ISRO and landmark real estate, commercial, and hospitality developments.",
+    image: "/images/value3.jpg",
+  },
+  {
+    id: 4,
+    icon: <Hammer className="h-8 w-8 text-yellow-400 mb-3" />,
+    title: "Commitment To Excellence",
+    description:
+      "We deliver excellence in every engagement—whether it’s marble & granite supply, general contracting, industrial chemicals, or trading. and alignment with Saudi Arabia’s Vision 2030 goals.",
+    image: "/images/value4.jpeg",
+  },
 ];
 
 export default function Values() {
+  // ✅ Animation variants
+  const fadeUp = {
+    hidden: { opacity: 0, y: 40 },
+    visible: (i) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: i * 0.2, duration: 0.6, ease: "easeOut" },
+    }),
+  };
+
   return (
-    <section id="values" className="py-20 bg-muted/30 font-poppins">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-16 text-center">
-          <h2 className="mb-4 text-4xl md:text-5xl font-light text-black tracking-tight">
-            Core Values
-          </h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-600 font-light leading-relaxed">
-            The principles that guide everything we do at LUXE STONE
-          </p>
-        </div>
+    <LazyMotion features={loadFeatures}>
+      <section className="py-20 bg-white font-poppins" id="values">
+        <div className="container mx-auto px-6">
+          {/* ===== Header ===== */}
+          <m.div
+            initial={{ opacity: 0, y: -30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <p className="text-sm text-yellow-500 uppercase font-medium tracking-wider">
+              Why Choose Us?
+            </p>
+            <h2 className="text-3xl md:text-5xl font-semibold text-gray-900 mb-4">
+              Why we're your best choice
+            </h2>
+            <p className="text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+              Developed in close collaboration with our partners and clients,
+              combines industry knowledge, decades of experience, integrity, and
+              adaptability to deliver excellence to our clients.
+            </p>
+          </m.div>
 
-        {/* Image Cards */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {values.map((value, idx) => (
-            <Card
-              key={idx}
-              className="relative overflow-hidden rounded-3xl shadow-lg border-0 group h-[400px] md:h-[450px] lg:h-[500px]"
-            >
-              {/* Background Image */}
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${value.image})` }}
-              />
-              
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-
-              {/* Content */}
-              <div className="relative flex flex-col items-center font-poppins justify-end text-center h-full p-6">
-                <div className="flex flex-col flex-grow justify-end">
-                  <CardHeader className="p-0">
-                    <CardTitle className="text-white text-lg font-bold">
+          {/* ===== Values Grid ===== */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {values.map((value, i) => (
+              <m.div
+                key={value.id}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                custom={i}
+                viewport={{ once: true, amount: 0.2 }}
+                className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-500"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 h-full">
+                  {/* Text Section */}
+                  <div className="p-6 flex flex-col justify-center">
+                    {value.icon}
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
                       {value.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="p-0 mt-2">
-                    <p className="text-gray-200 text-sm">{value.description}</p>
-                  </CardContent>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+                    </h3>
+                    <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                      {value.description}
+                    </p>
+                    <p className="text-3xl font-bold text-gray-800 flex items-baseline">
+                      {value.id === 1 && (
+                        <>
+                          <p className="text-3xl font-bold text-gray-800 flex items-baseline">
+                            <Counter from={0} to={500} duration={3.5} />+
+                          </p>
+                          
+                        </>
+                      )}
+                    </p>
+                    
+                  </div>
 
-        {/* Why Choose Section */}
-        <div className="mt-16 text-center px-4 sm:px-6 lg:px-8 font-poppins">
-          <h3 className="mb-8 text-xl sm:text-2xl md:text-3xl  text-foreground">
-            Why Choose LUXE STONE?
-          </h3>
-          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl text-left">
-            <div className="flex items-start">
-              <CheckCircle className="flex-shrink-0 mr-3 h-6 w-6 text-primary mt-1" />
-              <span className="text-foreground text-sm sm:text-base">
-                Multi-Sector Expertise – From construction to chemicals
-              </span>
-            </div>
-            <div className="flex items-start">
-              <CheckCircle className="flex-shrink-0 mr-3 h-6 w-6 text-primary mt-1" />
-              <span className="text-foreground text-sm sm:text-base">
-                Global Backing – International network support
-              </span>
-            </div>
-            <div className="flex items-start">
-              <CheckCircle className="flex-shrink-0 mr-3 h-6 w-6 text-primary mt-1" />
-              <span className="text-foreground text-sm sm:text-base">
-                Commitment to Vision 2030 – Economic diversification
-              </span>
-            </div>
-            <div className="flex items-start">
-              <CheckCircle className="flex-shrink-0 mr-3 h-6 w-6 text-primary mt-1" />
-              <span className="text-foreground text-sm sm:text-base">
-                Quality & Reliability – Highest standards in all projects
-              </span>
+                  {/* Image Section */}
+                  <div className="relative h-52 sm:h-auto overflow-hidden">
+                    <m.img
+                      src={value.image}
+                      alt={value.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.6 }}
+                    />
+                  </div>
+                </div>
+              </m.div>
+            ))}
+          </div>
+
+          {/* ===== Bottom Features ===== */}
+          <div className="mt-20 text-center">
+            <h3 className="text-xl sm:text-2xl md:text-3xl mb-8 font-medium text-gray-900">
+              Why Choose LUXE STONE?
+            </h3>
+            <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-4xl text-left">
+              {[
+                "Multi-Sector Expertise – From construction to chemicals",
+                "Global Backing – International network support",
+                "Commitment to Vision 2030 – Economic diversification",
+                "Quality & Reliability – Highest standards in all projects",
+              ].map((text, i) => (
+                <m.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  className="flex items-start"
+                >
+                  <CheckCircle className="flex-shrink-0 mr-3 h-6 w-6 text-yellow-500 mt-1" />
+                  <span className="text-gray-700 text-sm sm:text-base">
+                    {text}
+                  </span>
+                </m.div>
+              ))}
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </LazyMotion>
   );
 }

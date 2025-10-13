@@ -1,6 +1,7 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
+import { path } from "framer-motion/client";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,9 +9,9 @@ const Navbar = () => {
   const location = useLocation();
 
   const menuItems = [
-    { label: "About", id: "about" },
+    { label: "About Us", id: "about" },
     { label: "What We Do", path: "/what-we-do" },
-    { label: "Markets", path: "/markets" },
+     { label: "Markets", path: "/markets" },
     { label: "Solutions", path: "/solutions" },
     { label: "Insights", path: "/insights" },
   ];
@@ -25,12 +26,10 @@ const Navbar = () => {
 
   const handleNavigate = (item) => {
     if (item.id) {
-      // Scroll to section
       if (location.pathname === "/") {
         handleScrollTo(item.id);
       } else {
         navigate("/", { replace: false });
-        // Wait a bit for navigation to complete, then scroll
         setTimeout(() => handleScrollTo(item.id), 100);
       }
     } else if (item.path) {
@@ -40,41 +39,37 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="w-full bg-white shadow-sm fixed top-0 left-0 z-50 font-poppins">
+    <nav className="absolute top-0 left-0 w-full bg-transparent font-poppins mt-4 z-50 border-b border-white/20">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
         {/* Logo */}
-        <h1
-          className="text-2xl font-bold cursor-pointer select-none"
+        <div
+          className="flex items-center gap-2 cursor-pointer"
           onClick={() => navigate("/")}
         >
-          LUXE STONE
-        </h1>
+          <h1 className="text-xl md:text-2xl font-semibold text-white">
+            Luxe<span className="text-yellow-400">Stone</span>
+          </h1>
+        </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden lg:flex items-center justify-center w-3/4 mx-auto space-x-4 md:space-x-6 lg:space-x-8 overflow-x-auto whitespace-nowrap">
+        <ul className="hidden lg:flex items-center space-x-8 text-white font-medium">
           {menuItems.map((item) => (
             <li
               key={item.label}
-              className="flex items-center gap-1 text-[15px] lg:text-base font-medium text-gray-700 hover:text-[#1877f2] cursor-pointer"
+              className="cursor-pointer hover:text-yellow-400 transition-all duration-200 flex items-center gap-1"
               onClick={() => handleNavigate(item)}
             >
               {item.label}
-              <ChevronDown
-                className={`w-4 h-4 transition-transform duration-300 ${
-                  location.pathname === item.path ? "rotate-180" : "rotate-0"
-                }`}
-              />
+              {item.id && <ChevronDown className="w-4 h-4" />}
             </li>
           ))}
         </ul>
 
-        {/* Desktop Contact Button */}
+        {/* Contact Us Button (Desktop) */}
         <div className="hidden lg:flex">
           <button
-            className="px-4 py-2 rounded-xl border border-[#1877f2] text-[#1877f2] font-medium bg-transparent hover:bg-[#1877f2] hover:text-white transition-all duration-300"
-            onClick={() =>
-              handleNavigate({ id: "contact" })
-            }
+            className="bg-yellow-400 hover:bg-yellow-500 text-[#001f3f] font-semibold px-5 py-2 rounded-md shadow-md transition-all duration-300 cursor-pointer"
+            onClick={() => handleNavigate({ id: "contact" })}
           >
             Contact Us
           </button>
@@ -82,33 +77,32 @@ const Navbar = () => {
 
         {/* Mobile Menu Toggle */}
         <button
-          className="lg:hidden text-gray-800 focus:outline-none"
+          className="lg:hidden text-white focus:outline-none"
           onClick={() => setIsOpen(!isOpen)}
         >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0 overflow-hidden"
-        } bg-white shadow-lg`}
+        className={`lg:hidden bg-[#001f3f]/95 backdrop-blur-md transition-all duration-300 overflow-hidden ${
+          isOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+        }`}
       >
-        <ul className="flex flex-col items-center space-y-4 py-6 text-gray-800 font-medium text-base">
+        <ul className="flex flex-col items-center space-y-4 py-6 text-white text-lg">
           {menuItems.map((item) => (
             <li
               key={item.label}
-              className="flex items-center gap-1 hover:text-[#1877f2] cursor-pointer"
+              className="cursor-pointer hover:text-yellow-400 transition-all duration-200"
               onClick={() => handleNavigate(item)}
             >
               {item.label}
-              {item.id && <ChevronDown className="w-4 h-4" />}
             </li>
           ))}
           <li>
             <button
-              className="px-4 py-2 rounded-xl border border-[#1877f2] text-[#1877f2] bg-transparent hover:bg-[#1877f2] hover:text-white transition-all duration-300"
+              className="bg-yellow-400 hover:bg-yellow-500 text-[#001f3f] font-semibold px-5 py-2 rounded-md shadow-md transition-all duration-300"
               onClick={() => handleNavigate({ id: "contact" })}
             >
               Contact Us
